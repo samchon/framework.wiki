@@ -6,6 +6,8 @@
     - [C++](Installation#cpp)
     - [TypeScript](Installation#ts)
 
+***
+
 [**Conception**](Conception)
   - [What SDN is?](Conception-SDN)
   - [Prime Modules](Conception-Modules)
@@ -22,7 +24,7 @@
     - [Entity](Conception-Libraries#xml)
     - [Invoke](Conception-Libraries#xml)
 
-[**Tutorial - C++**](Tutorial-CPP)
+[**Tutorial - _C++_**](Tutorial-CPP)
   - [Basic Libraries](Tutorial-CPP-Libraries)
     - [XML](Tutorial-CPP-Libraries#xml)
     - [Entity](Tutorial-CPP-Libraries#entity)
@@ -43,7 +45,7 @@
       - [Parallel System](Tutorial-CPP-External_System#parallel-system)
       - [Example; interaction](Tutorial-CPP-External_System-Example)
 
-[**Tutorial - TypeScript**](Tutorial-TypeScript)
+[**Tutorial - _TypeScript_**](Tutorial-TypeScript)
   - [Basic Libraries](Tutorial-TypeScript-Libraries)
     - [XML](Tutorial-TypeScript-Libraries#xml)
     - [Entity](Tutorial-TypeScript-Libraries#entity)
