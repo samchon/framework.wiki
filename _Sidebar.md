@@ -6,8 +6,6 @@
     - [C++](Installation#cpp)
     - [TypeScript](Installation#ts)
 
-***
-
 [**Conception**](Conception)
   - [What SDN is?](Conception-SDN)
   - [Prime Modules](Conception-Modules)
@@ -33,7 +31,7 @@
       - [String](Tutorial-CPP-Libraries-Utilities#string)
       - [Critical Section](Tutorial-CPP-Libraries-Utilities#critical-section)
       - [EventDispatcher](Tutorial-CPP-Libraries-Utilities#event-dispatcher)
-      - [SQLi & SQLStatement](Tutorial-CPP-Libraries-Utilities#sql)
+      - [SQLi](Tutorial-CPP-Libraries-Utilities#sql)
       - [Genetic Algorithm](Tutorial-CPP-Libraries-Utilities#genetic-algorithm)
   - [Network](Tutorial-CPP-Network)
     - [Simple Network](Tutorial-CPP-Network-Simple)
