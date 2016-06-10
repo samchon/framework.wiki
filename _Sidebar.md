@@ -1,5 +1,5 @@
 [**Outline**](Home)
-  - [*Samchon Framework*](Home#introduction)
+- [*Samchon Framework*](Home#introduction)
   - [References](Home#references)
   - [Dependents](Home#dependents)
   - [Installation](Installation)
