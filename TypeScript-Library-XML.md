@@ -1,28 +1,37 @@
-# XML
-Tree-structured XML parser and generator. It's the most concise and eledic XML lilbrary.
+#XML
+Tree-structured XML parser and generator. It's the most concise and eledic XML library.
 
-----------
 ## References
-#### Dependencies
-  ```samchon-xml``` is a submodule in ```samchon-framework``` and inherited from ``typescript-stl```
-  - Samchon Framework: https://github.com/samchon/framework
-  - TypeScript-STL: https://github.com/samchon/stl
-
 #### API Documents
-  - XML: http://samchon.github.io/framework/api/ts/classes/samchon.library.xml.html
-  - XMLList: http://samchon.github.io/framework/api/ts/classes/samchon.library.xmllist.html
+  - [XML](http://samchon.github.io/framework/api/ts/classes/samchon.library.xml.html)
+  - [XMLList](http://samchon.github.io/framework/api/ts/classes/samchon.library.xmllist.html)
 
-
-## Usage
-##### Conception
+#### Conception, Header of XML objects
 ``` typescript
-class XML extends std.HashMap<string, XMLList>;
+class XML extends std.HashMap<string, XMLList>
+{
+	protected tag: string;
+	protected value: string;
+	protected properties: std.HashMap<string, string>;
+}
 
-class XMLList extends std.Vector<XML>;
+class XMLList extends std.Deque<XML>;
 ```
 
-##### Parsing XML.
+#### Class Diagram
+![Library - Utils](http://samchon.github.io/framework/images/design/ts_class_diagram/library_utils.png)
+
+XML and XMLList are on right side.
+
+## Usage
+#### Parsing XML
+Parsing XML string is very simple. Just create XML object with the string to parse.
+
 ``` typescript
+/// <reference path="typings/samchon-framework/samchon-framework.d.ts" />
+
+import library = require("samchon-framework").library;
+
 function test_xml_parsing(): void
 {
     let str: string = 
@@ -45,8 +54,20 @@ function test_xml_parsing(): void
 }
 ```
 
-##### Accessing XML elements.
+#### Accessing XML Elements
+Remeber that, **XML** extended ```std.HashMap<string, XMLList>``` and **XMLList** extended ```std.Deque<XML>```.
+
+You can use those methods in XML
+  - [getTag() -> string](http://samchon.github.io/framework/api/ts/classes/samchon.library.xml.html#gettag)
+  - [getValue() -> string](http://samchon.github.io/framework/api/ts/classes/samchon.library.xml.html#getvalue)
+  - [hasProperty(string) -> boolean](http://samchon.github.io/framework/api/ts/classes/samchon.library.xml.html#hasproperty)
+  - [getProperty(string) -> string](http://samchon.github.io/framework/api/ts/classes/samchon.library.xml.html#getproperty)
+
 ``` typescript
+/// <reference path="typings/samchon-framework/samchon-framework.d.ts" />
+
+import library = require("samchon-framework").library;
+
 function test_xml_accessing(xml: library.XML): void
 {
     /////////////////////////////////////////
@@ -104,10 +125,15 @@ function test_xml_accessing(xml: library.XML): void
 }
 ```
 
-##### Generating XML structure.
-We will generate a XML structure like below: 
+#### Generating XML structure.
+You can use such member setter in XML.
+  - [setTag(string)](http://samchon.github.io/framework/api/ts/classes/samchon.library.xml.html#settag)
+  - [setValue(string)](http://samchon.github.io/framework/api/ts/classes/samchon.library.xml.html#setvalue)
+  - [setProperty(string, string)](http://samchon.github.io/framework/api/ts/classes/samchon.library.xml.html#setproperty)
 
-document.xml
+Now, we will generate a XML structure like below: 
+
+###### document.xml
 ``` xml
 <document>
     <id>F204-3312-3A2D</id>
@@ -147,7 +173,12 @@ document.xml
 ```
 
 We can generate the XML structure by manually following step by step.
+
 ``` typescript
+/// <reference path="typings/samchon-framework/samchon-framework.d.ts" />
+
+import library = require("samchon-framework").library;
+
 function test_xml_generation(): void
 {
     ////////////
@@ -207,210 +238,6 @@ function test_xml_generation(): void
 ```
 
 ## Using Entity Module
+As you can see, generating XML structure by yourself is very tough and annoying work. You can generate and parse XML much easier with the Entity Module.
 
-You can utilize entity module in *protocol*, then it will be much easier.
-  - Entity: http://samchon.github.io/framework/api/ts/classes/samchon.protocol.entity.html
-  - EntityArray: http://samchon.github.io/framework/api/ts/classes/samchon.protocol.entityarray.html
-
-Just read and types following the codes, then you can understand how to utilize the *entity module*.
-
-``` typescript
-interface IShape extends protocol.IEntity 
-{
-    TYPE(): string;
-}
-
-class ShapeList extends protocol.EntityArray<IShape>
-{
-    public createChild(xml: library.XML): IShape
-    {
-        let type: string = xml.getProperty("type");
-        
-        if (type == "circle")
-            return new Circle();
-        else if (type == "polyline")
-            return new Polyline();
-        else if (type == "polygon")
-            return new Polygon();
-        else
-            return null;
-    }
-    
-    public TAG(): string
-    {
-        return "shapeList";
-    }
-    public CHILD_TAG(): string
-    {
-        return "shape";
-    }
-}
-
-class Point extends protocol.Entity
-{
-    private x: number;
-    private y: number;
-    
-    public constructor();
-    public constructor(x: number, y: number);
-    
-    public constructor(x: number = 0, y: number = 0)
-    {
-        super();
-    
-        // MEMBER VARIABLES MUST BE INITIALIZED
-        this.x = x;
-        this.y = y;
-    }
-    
-    public TAG(): string
-    {
-        // IT'S ALL. 
-        // YOU DON'T NEED TO SPECIFY PARSING OR GENERATING COMMAND FOR ATOMIC-VARIABLES.
-        return "point";
-    }
-}
-
-class Circle extends protocol.Entity implements IShape
-{
-    private radius: number;
-    private center: Point;
-    
-    public constructor();
-    public constructor(radius: number, center: Point);
-    
-    public constructor(radius: number = 0, center: Point = new Point(0, 0))
-    {
-        super();
-        
-        this.radius = radius;
-        this.center = center;
-    }
-    
-    public construct(xml: library.XML): void
-    {
-        // ATOMIC VARIABLE raidus IS CONSTRUCTED AUTOMATICALLY
-        super.construct(xml);
-        
-        // BUT CHILD ENTITY OBJECT IS NOT. IT MUST BE SPECIFIED
-        this.center.construct( xml.get(this.center.TAG()).at(0) );
-    }
-    
-    public toXML(): library.XML
-    {
-        // ATOMIC VARIABLE raidus IS CONVERTED AUTOMATICCALLY
-        let xml: library.XML = super.toXML();
-        
-        // SPECIFY THE TYPE "CIRCLE"
-           xml.setProperty("type", this.TYPE());
-        
-        // BUT CHILD ENTITY OBJECT IS NOT. IT MUST BE SPECIFIED
-        xml.push(this.center.toXML());
-        
-        return xml;
-    }
-}
-
-class Polyline extends protocol.EntityArray<Point> implements IShape
-{
-    public createChild(xml: library.XML): Point
-    {
-        return new Point();
-    }
-
-    public TAG(): string
-    {
-        return "shape";
-    }
-    public CHILD_TAG(): string
-    {
-        return "point";
-    }
-    
-    public TYPE(): string
-    {
-        return "polyline";
-    }
-    
-    public toXML(): library.XML
-    {
-        let xml: library.XML = super.toXML();
-        xml.setProperty("type", this.TYPE());
-        
-        return xml;
-    }
-}
-
-class InnerPolylines extends protocol.EntityArray<Polyline>
-{
-    public createChild(xml: library.XML): Polyline
-    {
-        return new PolyLine();
-    }
-    
-    public TAG(): string
-    {
-        return "inner";
-    }
-    public CHILD_TAG(): string
-    {
-        return "shape";
-    }
-}
-
-class Polygon extends protocol.Entity implements IShape
-{
-    private outer: PolyLine;
-    private inner: InnerPolyLines;
-
-    public constructor();
-    public constructor(outer: Polyline, inner: InnerPolylines);
-    
-    public constructor(outer: Polyline = new Polyline(), inner: InnerPolylines = new InnerPolylines())
-    {
-        super();
-    
-        // MUST BE INITAILIZED
-        this.outer = outer;
-        this.inner = inner;
-    }
-
-    public construct(xml: library.XML): void
-    {
-        this.outer.construct(xml.get("outer").at(0));
-        
-        // IF TAG "inner" DOESN'T EXIST, CLEAR ORDINARY
-        if (xml.has("inner"))
-            this.inner.construct(xml.get("inner").at(0));
-        else
-            this.inner.clear();
-    }
-
-    public TAG(): string
-    {
-        return "shape";
-    }
-    public TYPE(): string
-    {
-        return "polyline";
-    }
-    
-    public toXML(): library.XML
-    {
-        let xml: library.XML = super.toXML();
-        xml.setProperty("type", this.TYPE());
-        
-        // CHANGE OUTER'S TAG; "shape" -> "outer"
-        let outer_xml: library.XML = this.outer.toXML();
-        outer_xml.setTag("outer");
-        
-        xml.push(outer_xml);
-        
-        // PUSH INNER IF NOT EMPTY
-        if (this.inner.empty() == false)
-            xml.push(this.inner.toXML());
-        
-        return xml;
-    }
-}
-```
+  - [Entity Module](TypeScript-Protocol#entity)
