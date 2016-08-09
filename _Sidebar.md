@@ -1,4 +1,4 @@
-#### [Outline](Home)
+## [Outline](Home)
   - [*Samchon Framework is*](Home#introduction)
   - [References](Home#references)
   - [Installation](Home#Installation)
