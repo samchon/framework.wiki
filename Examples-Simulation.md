@@ -337,7 +337,7 @@ It’s almost seemed like the Candle chart what we have seen in ~~Inquiry – Pr
 Of course, you can export this chart to document or save screenshot.
 
 ##### 4.1.4 Return Comparison
-![Back-testing Return Comparison](http://samchon.github.io/simulation/images/manual/backtesting_result_detail.png)
+![Back-testing Return Comparison](http://samchon.github.io/simulation/images/manual/backtesting_return.png)
 
 If you click the button “Result Comparison” of last tab menu, you can see all algorithm’s return visually and efficiently. This is the reason why this back-testing system can test multiple algorithms at once, for the visualization.
 
