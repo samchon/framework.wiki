@@ -48,6 +48,6 @@
 
 ## [Examples](Examples)
   - [Samchon Simulation Cloud](Examples-Simulation)
-  - [Chatting; Cloud Service](Examples-Chatting)
+  - [Chatting](Examples-Chatting)
   - [Interaction](Examples-Interaction)
   - [Packer](Examples-Packer)
