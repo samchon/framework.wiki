@@ -1,31 +1,58 @@
-# Case Generator
-Derived Types of CaseGenerator are:
-  - <sub>n</sub>Π<sub>r</sub>: CombinedPermutationGeneration
-  - <sub>n</sub>P<sub>r</sub>: PermutationGenerator
-  - N!: FactorialGenerator
-
-## Usage
 ```cpp
-#include <iostream
-#include <samchon/library/PermutationGenerator.hpp>
+#include <exception>
+#include <string>
+
+#include <samchon/library/RWMutex.hpp>
+#include <samchon/library/Semaphore.hpp>
 
 using namespace std;
 using namespace samchon::library;
 
-int main()
+class Member
 {
-	// PERMUTATION CASE GENERATOR FOR 5P3 := 5 x 4 x 3
-	PermutationGenerator case_gen(5, 3);
+private:
+	string id;
+	string name;
+	int age;
 	
-	for (size_t i = 0; i < case_gen.size(); i++)
+	RWMutex mtx;
+	Semaphore semaphore;
+	
+public:
+	auto getID() const -> string
 	{
-		// {i + 1} TH SINGLE CASE IN THE 5P3
-		const vector<size_t> my_case = case_gen.at(i);
+		mtx.readLock();
+		string id;
+		mtx.readUnlock();
 		
-		for (size_t j = 0; j < my_case.size(); j++)
-			cout << my_case[j] << "  " << endl;
-		cout << endl;
+		return id;
+	};
+	
+	void setID(const string &val)
+	{
+		mtx.writeLock();
+		this->id = val;
+		mtx.writeUnlock();
 	}
-	return 0;
-}
+
+	auto getName() const -> string
+	{
+		UniqueReadLock uk(mtx);
+		return name;
+	};
+	
+	void setName(const string &val)
+	{
+		UniqueWriteLock uk(mtx);
+		this->name = val;
+	};
+	
+	void invite()
+	{
+		UniqueAcquire ua(semaphore);
+		
+		// DO SOMETHING
+		throw exception("dummy exception");
+	};
+};
 ```
