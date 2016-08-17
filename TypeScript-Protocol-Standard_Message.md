@@ -1,22 +1,37 @@
 # Message Protocol
-## Invoke
-#### References
-###### API Documents
+## References
+#### API Documents
+###### Invoke
   - [Invoke](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.invoke.html)
   - [InvokeParameter](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.invokeparameter.html)
 
-###### Class Diagram
-![Protocol - Invoke](http://samchon.github.io/framework/images/design/ts_class_diagram/protocol_invoke.png)
+###### Entity
+  - [IEntityGroup](http://samchon.github.io/framework/api/ts/interfaces/samchon.protocol.ientitygroup.html)
+    - [EntityArray](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.entityarray.html)
+    - [EntityDeque](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.entitydeque.html)
+    - [EntityList](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.entitylist.html)
+  - [IEntityCollection](http://samchon.github.io/framework/api/ts/interfaces/samchon.protocol.ientitycollection.html)
+    - [EntityArrayCollection](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.entityarraycollection.html)
+    - [EntityDequeCollection](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.entitydequecollection.html)
+    - [EntityListCollection](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.entitylistcollection.html)
 
-#### Forms
+#### Class Diagram
+![Protocol - Invoke](http://samchon.github.io/framework/images/design/ts_class_diagram/protocol_message_protocol.png)
+
+## Invoke
+Invoke is designed to standardize message structure used in network communication. By the standardization of message protocol, user does not need to consider about the network handling. Only concentrate on system's own domain functions are required.
+
+The Invoke message, xml string forms such below:
 ``` xml
 <?xml encoding="utf-8" ?>
-<invoke listener={FUNCTION_TO_CALL}>
-	<parameter type={TYPE_OF_THE_VALUE}>{VALUE}</parameter>
-	<parameter type={TYPE := string | number | ByteArray | XML}>{VALUE}</parameter>
+<invoke listener="whisper">
+	<parameter type="string">john</parameter>
+	<parameter type="string">kevin</parameter>
+	<parameter type="string">Hello Kevin, I'm John. Nice to meet you. </parameter>
 </invoke>
 ```
 
+You can create the XML message via Invoke class.
 ``` typescript
 /// <reference path="typings/samchon-framework/samchon-framework.d.ts" />
 
@@ -32,16 +47,7 @@ let invoke = new protocol.Invoke
 	);
 ```
 
-``` xml
-<?xml encoding="utf-8" ?>
-<invoke listener="whisper">
-	<parameter type="string">john</parameter>
-	<parameter type="string">kevin</parameter>
-	<parameter type="string">Hello Kevin, I'm John. Nice to meet you. </parameter>
-</invoke>
-```
-
-#### Usage
+The Invoke object can be delivered to a member function with Invoke.apply() method.
 ``` typescript
 /// <reference path="typings/samchon-framework/samchon-framework.d.ts" />
 import protocol = require("samchon-framework").protocol;
@@ -66,22 +72,171 @@ class MyClass
 ```
 
 ## Entity
-#### References
-###### API Documents
-  - [Entity](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.entity.html)
-  - [IEntityGroup](http://samchon.github.io/framework/api/ts/interfaces/samchon.protocol.ientitygroup.html)
-    - [EntityArray](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.entityarray.html)
-    - [EntityList](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.entitylist.html)
-    - [EntityDeque](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.entitydeque.html)
-  - [IEntityCollection](http://samchon.github.io/framework/api/ts/interfaces/samchon.protocol.ientitycollection.html)
-    - [EntityArrayCollection](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.entityarraycollection.html)
-    - [EntityListCollection](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.entitylistcollection.html)
-    - [EntityDequeCollection](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.entitydequecollection.html)
+Entity module is for **automatic** cross-conversion between *Data Class* and *XML*.
 
-###### Class Diagram
-![Protocol - Ehtity](http://samchon.github.io/framework/images/design/ts_class_diagram/protocol_entity.png)
+The Entity module is designed for standardize expression method of data structure. However, using the XML string for representing data class via Entity module is not essential. Entity module is not a basic rule has to be kept like the [Invoke message](#invoke). It's just only being recommended method for data expression.
 
-#### Usage
+You can use JSON or Binary instead of this Entity module for data expression.
+
+#### Usage - Entity
+Entity is a class that can be represented by an XML object and properties in that XML object.
+
+There're three methods to override in Entity.
+  - [construct](http://samchon.github.io/framework/api/ts/interfaces/samchon.protocol.ientity.html#construct)
+    - Construct parse XML object and construct data in the data class.
+    - Atomic values are parsed automatically.
+    - Override only when supplementary data exist (e.g. objects and properties).
+  - [toXML](http://samchon.github.io/framework/api/ts/interfaces/samchon.protocol.ientity.html#toxml)
+    - Convert data in this class to XML object.
+    - Atomic values are converted automatically.
+    - Overrides only when supplementary data exist (e.g. objects and properties).
+  - [TAG](http://samchon.github.io/framework/api/ts/interfaces/samchon.protocol.ientity.html#tag)
+    - Returns tag name of XML object.
+    - This method must be overriden and specified.
+
+``` typescript
+class Member
+{
+	////////
+	// THOSE MEMBERS ARE ATOMICS
+	////////
+	private id: string;
+	private name: string;
+	private age: number;
+	
+	public TAG(): string
+	{
+		return "member";
+	}
+}
+```
+
+##### Automic conversion, atomic values only
+Ehtity module's automatic conversion is restricted in level of atomic value. Unlike JSON conversion method in JavaScript supports not only atomic values but also belonged objects and arrays, Entity module doesn't convert them automatically. 
+
+Only atomic values are automatic. Below are types of atomic values.
+  - boolean
+  - number
+  - string
+
+``` typescript
+class Wrap extends protocol.Entity
+{
+	////////
+	// OBJECTS, THEY'RE NOT AUTOMATIC
+	// IN CONVERSION METHOD, YOU'VE TO SPECIFY THEM MANUALLY
+	////////
+	private wrapper: Wrapper;
+	private instance: Instance;
+
+	////////
+	// ATOMIC VALUES, THEY'RE AUTOMATIC
+	////////
+	private x: number;
+	private y: number;
+	private z: number;
+	private orientation: number;
+	
+	public TAG(): string
+	{
+		return "wrapper";
+	}
+}
+```
+
+When converting the ```class Wrap``` to an XML string via ```Entity.toXML()```, then the XML string will form such below. The XML string doesn't express ```Wrap.wrapper``` and ```Wrap.instance```.
+``` xml
+<wrap x="3" y="14" z="108" orientation="6" />
+```
+
+The reason why do not convert objects and arrays automatically is the **cross reference** (another name, **circular dependency**). If two entities are referencing each other, and the automatic conversion includes the object level, then the conversion must occure stack overflow by endless referencing and converting.
+
+```typescript
+class Wrapper 
+	extends protocol.EntityDeque<Wrap> // Wrapper contains Wrap objects
+	implements Instance // Wrapper implements Instance, thus can be referenced from Wrap.instance
+{
+}
+```
+
+```class Wrapper``` contains ```Wrap``` objects. ```class Wrap``` references the ```Wrapper``` instance via two members, ```Wrap.wrapper``` and ```Wrap.instance``` (Wrapper implemented Instance, so the ```Wrap.instance``` can reference the Wrapper object). Imagine that what will be happened when automatic conversion of Entity module includes objects.
+
+#### Usage - IEntityGroup
+When a data-set has *"Hierarchical Relationship"*, then use one of them derived from the IEntityGroup.
+
+Compose the data class (entity) having children by inheriting IEntityGroup or IEntityCollection. When terminate node (leaf node) has come, implement the terminal node by inheriting Entity. Overrides createChild() and CHILD_TAG() method.
+  - createChild(xml: library.XML)
+    - Factory method creating child object.
+    - The parameter xml is used for specifying children type.
+      - Don't construct child data by provided parameter xml. It's only for specifying detailed type.
+  - CHILD_TAG()
+    - Children entities' tag name.
+
+Below code represents folder and file instances, tree-structured, a case of the *"Hierarchical Relationship"*. Folder can contains children elements and the Folder also can be contained by anotehr Folder. So make the Folder to extends IEntityGroup. The File, it extends Entity class because it's a terminal node.
+
+``` typescript
+interface Instance extends protocol.IEntity
+{
+	TYPE(): string;
+}
+
+class File extends protocol.Entity implements Instance
+{
+	private parent: Folder;
+	private name: string;
+	private extension: string;
+	
+	public constructor(parent: Folder)
+	{
+		super();
+		this.parent = parent;
+	}
+	
+	public TYPE(): string { return "file"; }
+	public TAG(): string { return "instance"; }
+	
+	public toXML(): library.XML
+	{
+		let xml: library.XML = super.toXML();
+		xml.setProperty("type", this.TYPE());
+		
+		return xml;
+	}
+}
+
+class Folder extends protocol.EntityArray<Instance>
+{
+	private parent: Folder;
+	private name: string;
+
+	public constructor(parent: Folder)
+	{
+		super();
+		this.parent = parent;
+	}
+
+	public createChild(xml: library.XML): Instance
+	{
+		if (xml.getProperty("type") == "folder")
+			return new Folder(this);
+		else
+			return new File(this);
+	}
+	
+	public TYPE(): string { return "file"; }
+	public TAG(): string { return "instance"; }
+	
+	public toXML(): library.XML
+	{
+		let xml: library.XML = super.toXML();
+		xml.setProperty("type", this.TYPE());
+		
+		return xml;
+	}
+}
+```
+
+#### Example - Shape
 ``` typescript
 interface IShape extends protocol.IEntity 
 {
