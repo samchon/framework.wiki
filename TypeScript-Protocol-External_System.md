@@ -6,7 +6,6 @@ Moudle *External System* provides interfaces for interaction with external netwo
 ![Protocol - External System](http://samchon.github.io/framework/images/design/ts_class_diagram/protocol_external_system.png)
 
 #### API Documents
-  - [*namespace* **external**](http://samchon.github.io/framework/api/ts/modules/samchon.protocol.external.html)
   - [**ExternalSystemArray**](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.external.externalsystemarray.html)
     - *Derived classes*
       - [ExternalClientArray](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.external.externalclientarray.html)
@@ -166,12 +165,163 @@ file_servers.getRole("image").sendData(invoke);
 ```
 
 ## Derived Classes
-#### ExternalSystemArray
-###### ExternalClientArray
-###### ExternalServerArray
+### ExternalSystemArray
+You can specify an [ExternalSystemArray](#externalsystemarray) object to be:
+  - [ExternalClientArray](#externalclientarray): A server accepting *exterenal clients*.
+  - [ExternalServerArray](#externalserverarray): A client connecting to *external servers*.
+  - [ExternalServerClientArray](#externalserverclientarray): Being *a server accepting external clients* and being *a client connecting to external servers* at the same time.
+
+##### ExternalClientArray
+You can specify an [ExternalSystemArray](#externalsystemarray) object to be *a server accepting external clients*. Just extends **ExternalClientArray** and override two methods; createServerBase() and createExternalClient(). 
+
+Do you remember that; the easiest way to defining a server is to extending protocol.Server. However, if extending protocol.Server is impossible becuase the target class already extended another one, then you can use protocol.IServerBase object with implementing protocol.IServer. ExternalClientArray.createServerBase() is a factory method creating the IServerBase object. Override the ExternalClientArray.createServerBase() method and return one of them considering which protocol is used in the server:
+  - [ServerBase](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.serverbase.html)
+  - [WebServerBase](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.webserverbase.html)
+  - [SharedWorkerServerBase](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.sharedworkerserverbase.html)
+
+ExternalClientArray.createExternalClient() is a factory method creating ExternalSystem object. This is called by IServer.addClient() whenever an external client has connected. Override the createxternalClient() method and return specified type of ExternalSystem.
+
+###### IExternalClientArray
+The easiest way to defining an [ExternalSystem](#externalsystem) object to **open server and accept external clients** is to extending the [ExternalClientArray](#externalclientarray) class. However, if you can't specify your derived [ExternalSystemArray](#externalsystemarray) to be server, client or both of them, then make an abstract class extending [ExternalSystemArray](#externalsystemarray) (Now, I name it *BaseSystemArray*). When you need a *BaseSystemArray* class **opening a server and accepting external clients**, make a new class to extening the *BaseSystemArray* and implements [IExternalClientArray](#iexternalclientarray) (Name it **BaseClientArray**). Fill the **BaseClientArray** following below code: 
+
+```typescript
+namespace samchon.protocol.external
+{
+	export interface IExternalClientArray 
+		extends ExternalSystemArray, IServer
+	{
+	}
+	
+	export abstract class ExternalClientArray
+		extends ExternalSystemArray
+		implements IExternalClientArray
+	{
+		private server_base: IServerBase = null;
+		
+		//--------
+		// METHODS TO OVERRIDE
+		//--------
+		// FACTORY METHOD CREATING SERVER_BASE OBJECT
+		// RETURN ONE OF THEM FOLLOWING SPECIFIED PROTOCOL
+		// 	- ServerBase
+		// 	- WebServerBase
+		// 	- SharedWorkerServerBase
+		protected abstract createServerBase(): IServerBase;
+		
+		// FACTORY METHOD CREATING EXTERNAL_SYSTEM OBJECT
+		protected abstract createExternalClient(driver: IClientDriver): ExternalSystem;
+		
+		//--------
+		// METHODS OF ISERVER -> HOOK TO SERVER_BASE OBJECT
+		//--------
+		public open(port: number): void
+		{
+			this.server_base = this.createServerBase();
+			this.server_base.open(port);
+		}
+		public close(): vcid
+		{
+			this.server_base.close();
+		}
+		public addClient(driver: IClientDriver): void
+		{
+			let system: ExternalSystem = this.createExternalClient(driver);
+			this.push_back(system);
+		}
+	}
+}
+```
+
+##### ExternalServerArray
+You can specify an [ExternalSystemArray](#externalsystemarray) object to be *a client connecting to external servers*. Just extends **ExternalServerArray** and override a method; createChild().
+
+###### IExternalServerArray
+
+```typescript
+namespace samchon.protocol.external
+{
+	export interface IExternalServerArray
+		extends ExternalSystemArray
+	{
+		// MAY CALL CHILDREN IExternalServer.connect() METHODS
+		connect(): void;
+	}
+	
+	export abstract class ExternalServerArray
+		extends ExternalSystemArray
+	{
+		// VERY SIMPLE. JUST CALL CHILDREN IExternalServer.connect()
+		public connect(): void
+		{
+			for (let i: number = 0; i < this.size(); i++)
+				(this.at(i) as IExternalServer).connect();
+		}
+	}
+}
+```
+
 ###### ExternalServerClientArray
-#### ExternalSystem
-###### ExternalServer
+```typescript
+namespace samchon.protocol.external
+{
+	export abstract class ExternalServerClientArray
+		extends ExternalClientArray
+		implements IExternalServerArray
+	{
+		// WHEN CHILD IS A TYPE OF IExternalServer,
+		// THEN CALL IExternalServer.connect()
+		public connect(): void
+		{
+			for (let i: number = 0; i < this.size(); i++)
+				if (this.at(i)["connect"] != undefined)
+					(this.at(i) as IExternalServer).connect();
+		}
+	}
+}
+```
+
+### ExternalSystem
+##### ExternalServer
+###### IExternalServer
+```typescript
+namespace samchon.protocol.external
+{
+	export interface IExternalServer
+		extends ExternalSystem
+	{
+		// CALLED BY IExternalServerArray.connect()
+		connect(): void;
+	}
+	
+	export abstract class ExternalServer
+		extends ExternalSystem
+		implements IExternalServer
+	{
+		// IP ADDRESS AND PORT NUMBER TO CONNECT
+		protected ip: string = "";
+		protected port: number = 0;
+	
+		//--------
+		// METHODS OF IEXTERNAL_SERVER
+		//--------
+		// FACTORY METHOD CREATING SERVER_CONNECTOR OBJECT
+		// RETURN ONE OF THEM FOLLOWING SPECIFIED PROTOCOL
+		// 	- ServerConnector
+		// 	- WebServereConnector
+		// 	- SharedWorkerServeerConnector
+		protected abstract createServerConnector(): IServerConnector;
+	
+		public connect(): void
+		{
+			// CREATE SERVER_CONNECTOR VIA FACTORY METHOD
+			this.communicator = this.createServerConnector();
+			
+			// AND CONNECT
+			(this.communicator as ServerConnector).connect(this.ip, this.port);
+		}
+	}
+}
+```
 
 #### Naming Rule
 
