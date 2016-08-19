@@ -32,7 +32,7 @@ Module *External System* provides interfaces for interaction with external netwo
 #### ExternalSystemArray
 An array and manager of external system drivers, [ExternalSystem](#externalsystem) objects.
 
-**ExternalSystemArray **is an abstract class contains and manages external system drivers, [ExternalSystem](#externalsystem) objects. Within framework of network, then **ExternalSystemArray** represents your system and [ExternalSystem](#externalsystem) objects represent external system connected with yours. 
+**ExternalSystemArray** is an abstract class contains and manages external system drivers, [ExternalSystem](#externalsystem) objects. Within framework of network, then **ExternalSystemArray** represents your system and [ExternalSystem](#externalsystem) objects represent external system connected with yours. 
 
 You can specify this **ExternalSystemArray** object to be *a server accepting external client*s or *a client connecting to external servers*. Even *both of them* is also possible.
 
