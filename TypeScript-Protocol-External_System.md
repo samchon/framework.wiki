@@ -607,12 +607,20 @@ namespace samchon.protocol.external
 
 ## Derived Modules
 #### Parallel System
+![Conceptual Diagram](http://samchon.github.io/framework/images/design/conceptual_diagram/external_vs_parallel.png)
+
 Parallel System Module, it is extended from this *External System Module*.
+
+On top of the External System Module who indendently separates each role to each system exclusively, Parallel Sysetm module also can do parallel processing. Parallel System Module separates a process to number of pieces and distributes the pieces to its slave systems. The slave systems process the pieces all together.
 
 [**Go to the Parallel System Module**](TypeScript-Protocol-Parallel_System)
 
 #### Distributed System
+![Conceptual Diagram](http://samchon.github.io/framework/images/design/conceptual_diagram/external_vs_distributed.png)
+
 Distributed System Moudle, it is extended from the Parallel System Module.
+
+On top of External System Moudle and Parallel System Module, Distributed System Module's system doesn't monopolize a role. The role can be shared in multiple systems. When developer requests to process belonged to a role, then DistributedSystemArray will deliver the role to the most idle slave system.
 
 [**Go to the Distributed System Module**](TypeScript-Protocol-Distributed_System)
 
@@ -621,6 +629,15 @@ Distributed System Moudle, it is extended from the Parallel System Module.
 [**Go to the Slave System Module**](TypeScript-Protocol-Slave_System)
 
 ## Example Project
+#### Derived Modules
+The [Derived Modules](#derived-modules) can be very helpful for understanding how to utilize and specify type of classes in this External System module.
+
+Name | Source | Documents
+----|----|---
+Parallel System | [protocol/parallel](https://github.com/samchon/framework/tree/master/ts/src/samchon/protocol/parallel) | [API](http://samchon.github.io/framework/api/ts/modules/samchon.protocol.parallel.html), [Guidance](TypeScript-Protocol-Parallel_System)
+Distributed System | [protocol/distributed](https://github.com/samchon/framework/tree/master/ts/src/samchon/protocol/distributed) | [API](http://samchon.github.io/framework/api/ts/modules/samchon.protocol.distributed.html), [Guidance](TypeScript-Protocol-Distributed_System)
+Slave System | [protocol/slave](https://github.com/samchon/framework/tree/master/ts/src/samchon/protocol/slave) | [API](http://samchon.github.io/framework/api/ts/modules/samchon.protocol.slave.html), [Guidance](TypeScript-Protocol-Slave_System)
+
 #### Interaction
 ![Conceptual Diagram](http://samchon.github.io/framework/images/design/conceptual_diagram/interaction.png)
 
