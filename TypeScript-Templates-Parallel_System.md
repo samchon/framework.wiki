@@ -139,43 +139,43 @@ You can compose not only **1: N** *Parallel Processing System*, but also **tree-
 ### [ParallelSystemArrayMediator](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.parallelsystemarraymediator.html)
 Mediator of Parallel Processing System.
 
-The [ParallelSystemArrayMediator](#parallelsystemarraymediator) class be a master for its slave systems, and be a slave to its master system at the same time. This ParallelSystemArrayMediator be a master system, containing and managing ParallelSystem objects, which represent parallel slave systems, by extending ParallelSystemArray class. Also, be a slave system through mediator object, which is derived from the {@link SlavSystem} class.
+The [ParallelSystemArrayMediator](#parallelsystemarraymediator) class be a master for its slave systems, and be a slave to its master system at the same time. This [ParallelSystemArrayMediator](#parallelsystemarraymediator) be a master system, containing and managing [ParallelSystem](#parallelsystem) objects, which represent parallel slave systems, by extending [ParallelSystemArray](#parallelsystemarray) class. Also, be a slave system through mediator object, which is derived from the [SlavSystem](http://samchon.github.io/framework/api/ts/classes/samchon.templates.slave.slavesystem.html) class.
 
-As a master, you can specify this ParallelSystemArrayMediator class to be a master server accepting slave clients or a master client to connecting slave servers. Even both of them is possible. Extends one of them below and overrides abstract factory method(s) creating the child ParallelSystem object.
+As a master, you can specify this [ParallelSystemArrayMediator](#parallelsystemarraymediator) class to be a master server accepting slave clients or a master client to connecting slave servers. Even both of them is possible. Extends one of them below and overrides abstract factory method(s) creating the child [ParallelSystem](#parallelsystem) object.
 
-  - ParallelClientArrayMediator: A server accepting parallel clients.
-  - ParallelServerArrayMediator: A client connecting to parallel servers.
-  - ParallelServerClientArrayMediator: Both of them. Accepts parallel clients and connects to parallel servers at the same time.
+  - [ParallelClientArrayMediator](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.parallelclientarraymediator.html): A server accepting parallel clients.
+  - [ParallelServerArrayMediator](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.parallelserverarraymediator.html): A client connecting to parallel servers.
+  - [ParallelServerClientArrayMediator](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.parallelserverclientarraymediator.html): Both of them. Accepts parallel clients and connects to parallel servers at the same time.
 
-As a slave, you can specify this ParallelSystemArrayMediator to be a client slave connecting to master server or a server slave accepting master client by overriding the createMediator method. Overrides the createMediator() method and return one of them:
+As a slave, you can specify this [ParallelSystemArrayMediator](#parallelsystemarraymediator) to be a client slave connecting to master server or a server slave accepting master client by overriding the [createMediator](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.parallelsystemarraymediator.html#createmediator) method. Overrides the [createMediator()](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.parallelsystemarraymediator.html#createmediator) method and returns one of them:
 
   - A client slave connecting to master server:
-    - MediatorClient
-    - MediatorWebClient
-    - MediatorSharedWorkerClient
+    - [MediatorClient](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.mediatorclient.html)
+    - [MediatorWebClient](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.mediatorwebclient.html)
+    - [MediatorSharedWorkerClient](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.mediatorsharedworkerclient.html)
   - A server slave accepting master client:
-    - MediatorServer
-    - MediatorWebServer
-    - MediatorSharedWorkerServer
+    - [MediatorServer](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.mediatorserver.html)
+    - [MediatorWebServer](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.mediatorwebserver.html)
+    - [MediatorSharedWorkerServer](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.mediatorsharedwebserver.html)
 
 ### [MediatorSystem](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.mediatorsystem.html)
 
 A mediator, the master driver.
 
-The MediatorSystem is an abstract class helping ParallelSystemArrayMediator can be a slave system. The MediatorSystem interacts and communicates with the master system as a role of slave.
+The [MediatorSystem](#mediatorsystem) is an abstract class helping [ParallelSystemArrayMediator](#parallelsystemarraymediator) can be a slave system. The [MediatorSystem](#mediatorsystem) interacts and communicates with the master system as a role of slave.
 
-This MediatorSystem object is created in ParallelSystemArrayMediator.createMediator. Override the method and return one of them, which are derived from this MediatorSystem class, considering which type and protocol the master system follows:
+This [MediatorSystem](#mediatorsystem) object is created in [ParallelSystemArrayMediator.createMediator](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.parallelsystemarraymediator.html#createmediator). Override the method and return one of them, which are derived from this [MediatorSystem](#mediatorsystem) class, considering which type and protocol the master system follows:
 
   - A client slave connecting to master server:
-    - MediatorClient
-    - MediatorWebClient
-    - MediatorSharedWorkerClient
+    - [MediatorClient](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.mediatorclient.html)
+    - [MediatorWebClient](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.mediatorwebclient.html)
+    - [MediatorSharedWorkerClient](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.mediatorsharedworkerclient.html)
   - A server slave accepting master client:
-    - MediatorServer
-    - MediatorWebServer
-    - MediatorSharedWorkerServer
+    - [MediatorServer](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.mediatorserver.html)
+    - [MediatorWebServer](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.mediatorwebserver.html)
+    - [MediatorSharedWorkerServer](http://samchon.github.io/framework/api/ts/classes/samchon.templates.parallel.mediatorsharedwebserver.html)
 
-When the master orders a parallel process to this slave, then the MediatorSystem delivers the parallel process to its parent ParallelSystemArrayMediator object. The ParallelSystemArrayMediator object distributes the parallel process to its slaves system, ParallelSystem objects. When the parallel process has completed, then MediatorSystem reports the result to its master.
+When the master orders a parallel process to this slave, then the [MediatorSystem](#mediatorsystem) delivers the parallel process to its parent [ParallelSystemArrayMediator](#parallelsystemarraymediator) object. The [ParallelSystemArrayMediator](#parallelsystemarraymediator) object distributes the parallel process to its slaves system, [MediatorSystem](#mediatorsystem) objects. When the parallel process has completed, then [MediatorSystem](#mediatorsystem) reports the result to its master.
 
 ## Example Project
 #### Related Modules
