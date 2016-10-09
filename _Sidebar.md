@@ -21,7 +21,7 @@
     - [External System](TypeScript-Templates-External_System)
     - [Parallel System](TypeScript-Templates-Parallel_System)
     - [Distributed System](TypeScript-Templates-Distributed_System)
-    - [Slave System](TypeScript-Templates-Slave_System)
+    - Slave System
 
 ## C++
   - Library
@@ -43,7 +43,7 @@
     - [External System](CPP-Templates-External_System)
     - [Parallel System](CPP-Templates-Parallel_System)
     - [Distributed System](CPP-Templates-Distributed_System)
-    - [Slave System](CPP-Templates-Slave_System)
+    - Slave System
 
 ## Examples
   - [Samchon Simulation Cloud](Examples-Simulation)
