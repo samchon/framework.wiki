@@ -72,7 +72,7 @@ When a *Parallel Process* is requested (by [ParallelSystemArray.sendSegmentData]
 ##### Performance index
 The [performance index](#performance index) indicates how much fast the remote **slave** system ([ParallelSystem](#parallelsystem)) is.
 
-If the [ParallelSystem](#parallelsystem) does not have any [Invoke message](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.invoke.html) had handled, then the [performance index](#performance index) will be ```1.0```, which means default and average value between all [ParallelSystem](#parallelsystem) instances (that are belonged to a same [ParallelSystemArray](#parallelsystemarray) object).
+If the [ParallelSystem](#parallelsystem) does not have any [Invoke message](TypeScript-Protocol-Standard_Message#invoke) had handled, then the [performance index](#performance index) will be ```1.0```, which means default and average value between all [ParallelSystem](#parallelsystem) instances (that are belonged to a same [ParallelSystemArray](#parallelsystemarray) object).
 
 You can specify the [performance index](#performance index) by yourself but notice that, if the [performance index](#performance index) is higher than other [ParallelSystem](#parallelsystem) objects, then the [ParallelSystem](#parallelsystem) object will be ordered to handle more processes than others. Otherwise, the [performance index](#performance-index) is lower than others, of course, less processes will be delivered.
 
