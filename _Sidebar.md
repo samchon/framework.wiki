@@ -3,7 +3,7 @@
   - [Object-Oriented Network](Home#oon)
   - [References](Home#references)
 
-## [TypeScript](TypeScript)
+## TypeScript
   - [STL](TypeScript-STL)
   - Library
     - [XML](TypeScript-Library-XML)
@@ -45,7 +45,7 @@
     - [Distributed System](CPP-Templates-Distributed_System)
     - [Slave System](CPP-Templates-Slave_System)
 
-## [Examples](Examples)
+## Examples
   - [Samchon Simulation Cloud](Examples-Simulation)
   - [Chatting](Examples-Chatting)
   - [Interaction](Examples-Interaction)
