@@ -2,34 +2,37 @@
 Module *External System* provides interfaces for interaction with external network systems.
 
 ## References
-#### Class Diagram
-![Protocol - External System](http://samchon.github.io/framework/images/design/ts_class_diagram/protocol_external_system.png)
+### Conceptual Diagram
+![Conceptual Diagram](http://samchon.github.io/framework/images/design/conceptual_diagram/external_system.png)
 
-#### API Documents
-  - [**ExternalSystemArray**](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.external.externalsystemarray.html)
+### Class Diagram
+![Protocol - External System](http://samchon.github.io/framework/images/design/ts_class_diagram/templates_external_system.png)
+
+### API Documents
+  - [**ExternalSystemArray**](http://samchon.github.io/framework/api/ts/classes/samchon.templates.external.externalsystemarray.html)
     - *Derived classes*
-      - [ExternalClientArray](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.external.externalclientarray.html)
-      - [ExternalServerArray](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.external.externalserverarray.html)
-      - [ExternalServerClientArray](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.external.externalserverclientarray.html)
+      - [ExternalClientArray](http://samchon.github.io/framework/api/ts/classes/samchon.templates.external.externalclientarray.html)
+      - [ExternalServerArray](http://samchon.github.io/framework/api/ts/classes/samchon.templates.external.externalserverarray.html)
+      - [ExternalServerClientArray](http://samchon.github.io/framework/api/ts/classes/samchon.templates.external.externalserverclientarray.html)
     - *Interfaces*
-      - [IExternalClientArray](http://samchon.github.io/framework/api/ts/interfaces/samchon.protocol.external.iexternalclientarray.html)
-      - [IExternalServerArray](http://samchon.github.io/framework/api/ts/interfaces/samchon.protocol.external.iexternalserverarray.html)
-  - [**ExternalSystem**](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.external.externalsystem.html)
-    - [IExternalServer](http://samchon.github.io/framework/api/ts/interfaces/samchon.protocol.external.iexternalserver.htm)
-    - [ExternalServer](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.external.externalserver.html)
-  - [**ExternalSystemRole**](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.external.externalsystemrole.html)
+      - [IExternalClientArray](http://samchon.github.io/framework/api/ts/interfaces/samchon.templates.external.iexternalclientarray.html)
+      - [IExternalServerArray](http://samchon.github.io/framework/api/ts/interfaces/samchon.templates.external.iexternalserverarray.html)
+  - [**ExternalSystem**](http://samchon.github.io/framework/api/ts/classes/samchon.templates.external.externalsystem.html)
+    - [IExternalServer](http://samchon.github.io/framework/api/ts/interfaces/samchon.templates.external.iexternalserver.htm)
+    - [ExternalServer](http://samchon.github.io/framework/api/ts/classes/samchon.templates.external.externalserver.html)
+  - [**ExternalSystemRole**](http://samchon.github.io/framework/api/ts/classes/samchon.templates.external.externalsystemrole.html)
 
-#### Source Codes
-  - [**ExternalSystemArray.ts**](https://github.com/samchon/framework/blob/master/ts/src/samchon/protocol/external/ExternalSystemArray.ts)
-    - [ExternalClientArray.ts](https://github.com/samchon/framework/blob/master/ts/src/samchon/protocol/external/ExternalClientArray.ts)
-    - [ExternalServerArray.ts](https://github.com/samchon/framework/blob/master/ts/src/samchon/protocol/external/ExternalServerArray.ts)
-    - [ExternalServerClientArray.ts](https://github.com/samchon/framework/blob/master/ts/src/samchon/protocol/external/ExternalServerClientArray.ts)
-  - [**ExternalSystem.ts**](https://github.com/samchon/framework/blob/master/ts/src/samchon/protocol/external/ExternalSystem.ts)
-    - [ExternalServer.ts](https://github.com/samchon/framework/blob/master/ts/src/samchon/protocol/external/ExternalServer.ts)
-  - [**ExternalSystemRole.ts**](https://github.com/samchon/framework/blob/master/ts/src/samchon/protocol/external/ExternalSystemRole.ts)
+### Source Codes
+  - [**ExternalSystemArray.ts**](https://github.com/samchon/framework/blob/master/ts/src/samchon/templates/external/ExternalSystemArray.ts)
+    - [ExternalClientArray.ts](https://github.com/samchon/framework/blob/master/ts/src/samchon/templates/external/ExternalClientArray.ts)
+    - [ExternalServerArray.ts](https://github.com/samchon/framework/blob/master/ts/src/samchon/templates/external/ExternalServerArray.ts)
+    - [ExternalServerClientArray.ts](https://github.com/samchon/framework/blob/master/ts/src/samchon/templates/external/ExternalServerClientArray.ts)
+  - [**ExternalSystem.ts**](https://github.com/samchon/framework/blob/master/ts/src/samchon/templates/external/ExternalSystem.ts)
+    - [ExternalServer.ts](https://github.com/samchon/framework/blob/master/ts/src/samchon/templates/external/ExternalServer.ts)
+  - [**ExternalSystemRole.ts**](https://github.com/samchon/framework/blob/master/ts/src/samchon/templates/external/ExternalSystemRole.ts)
 
 ## Basic Classes
-#### ExternalSystemArray
+### ExternalSystemArray
 An array and manager of external system drivers, [ExternalSystem](#externalsystem) objects.
 
 **ExternalSystemArray** is an abstract class contains and manages external system drivers, [ExternalSystem](#externalsystem) objects. Within framework of network, then **ExternalSystemArray** represents your system and [ExternalSystem](#externalsystem) objects represent external system connected with yours. 
@@ -40,7 +43,7 @@ You can specify this **ExternalSystemArray** object to be *a server accepting ex
   - [ExternalServerArray](#externalserverarray): A client connecting to external servers
   - [ExternalServerClientArray](#externalserverclientarray): Both of them; Accepts external clients and connects to external servers at the same time.
 
-#### ExternalSystem
+### ExternalSystem
 An external system driver.
 
 The **ExternalSystem** class represents an external system, connected and interact with this sytem. **ExternalSystem** also takes full charge of network communication with the external system has connected. However, handling [Invoke messages](TypeScript-Protocol-Standard_Message#invoke) in **ExternalSystem** is not recommended. Replied [Invoke message](TypeScript-Protocol-Standard_Message#invoke) from the external system is shifted to and processed in children elements of this class, [ExternalSystemRole](#externalsystemrole) objects.
@@ -67,7 +70,7 @@ namespace samchon.protocol.external
 }
 ```
 
-#### ExternalSystemRole
+### ExternalSystemRole
 A role belonged to an external system.
 
 The **ExternalSystemRole** class represents a role, what to do. Extends this class and defines methods handling [Invoke message](TypeScript-Protocol-Standard_Message#invoke), which are related the specified role, what to do.
@@ -77,15 +80,16 @@ The **ExternalSystemRole** class represents a role, what to do. Extends this cla
 With the *Logical Proxy*, you can only concentrate on **ExternalSystemRole** itself, what to do with [Invoke messages](TypeScript-Protocol-Standard_Message#invoke), irrespective of the **ExternalSystemRole** is belonged to which [ExternalSystem](#externalsystem) object. Those pattern is called *Proxy Pattern*.
 
 ```typescript
-/// <reference path="typings/samchon-framework/samchon-framework.d.ts" />
+/// <reference types="samchon-framework.d.ts" />
 
 import samchon = require("samchon-framework");
 import protocol = samchon.protocol;
+import external = samchon.templates,external;
 
 //--------
 // MANAGER OF EXTERNAL FILE SERVERS' DRIVERS
 //--------
-var file_servers: protocol.external.ExternalSystemArray;
+var file_servers: external.ExternalSystemArray;
 
 var png_data: Uint8Array; // DATA TO SAVE
 var invoke: protocol.Invoke = new protocol.Invoke("save", "my_picture", "png", png_data); 
@@ -145,15 +149,16 @@ namespace samchon.protocol.external
 
 ###### An example sending [Invoke message](TypeScript-Protocol-Standard_Message#invoke) via Proxy Pattern.
 ```typescript
-/// <reference path="typings/samchon-framework/samchon-framework.d.ts" />
+/// <reference types="samchon-framework.d.ts" />
 
 import samchon = require("samchon-framework");
 import protocol = samchon.protocol;
+import external = samchon.templates,external;
 
 //--------
 // MANAGER OF EXTERNAL FILE SERVERS' DRIVERS
 //--------
-var file_servers: protocol.external.ExternalSystemArray;
+var file_servers: external.ExternalSystemArray;
 
 var png_data: Uint8Array; // DATA TO SAVE
 var invoke: protocol.Invoke = new protocol.Invoke("save", "my_picture", "png", png_data); 
@@ -187,7 +192,7 @@ Do you remember that; the easiest way to defining a server is to extending [prot
 The easiest way to defining an [ExternalSystemArray](#externalsystemarray) class **opening a server and accept external clients** is to extending the [**ExternalClientArray**](#externalclientarray) class. However, if you can't specify your derived [ExternalSystemArray](#externalsystemarray) to be server, client or both of them, then make an abstract class extending [ExternalSystemArray](#externalsystemarray) (Now, I name it *BaseSystemArray*). When you need a *BaseSystemArray* class **opening a server and accepting external clients**, make a new class to extening the *BaseSystemArray* and implements **IExternalClientArray** (Name it **BaseClientArray**). Fill the **BaseClientArray** following below code: 
 
 ```typescript
-namespace samchon.protocol.external
+namespace samchon.templates.external
 {
 	export interface IExternalClientArray 
 		extends ExternalSystemArray, IServer
@@ -245,8 +250,9 @@ If you already read [Entity](TypeScript-Protocol-Standard_Message#entity) module
 import samchon = require("samchon-framework");
 import library = samchon.library;
 import protocol = samchon.protocol;
+import external = samchon.templates.external;
 
-class FileServerArray extends protocol.external.ExternalServerArray
+class FileServerArray extends external.ExternalServerArray
 {
 	public createChild(xml: library.XML): protocol.external.ExternalServer
 	{
@@ -327,7 +333,7 @@ You can specify an [ExternalSystemArray](#externalsystemarray) object to be *a s
     - Called by [IEntityGroup.createChild()](http://samchon.github.io/framework/api/ts/modules/samchon.protocol.ientitygroup.html#createchild) with XML message.
 
 ```typescript
-/// <reference path="typings/samchon-framework/samchon-framework.d.ts" />
+/// <reference types="samchon-framework" />
 
 import samchon = require("samchon-framework");
 import protocol = samchon.protocol;
@@ -471,7 +477,7 @@ You can specify an [ExternalSystem](#externalsystem) to be:
 You want to make an ExternalSystem class who handles external client connecting to my server, then just extends the ExternalSystem class and initialize with ```super.constructor(systemArray: protocol.external.SystemArray, driver: protocol.IClientDriver)```. The IClientDriver object, it comes from ExternalSystemArray.createExternalClient().
 
 ```typescript
-/// <reference path="typings/samchon-framework/samchon-framework.d.ts" />
+/// <reference types="samchon-framework" />
 
 import samchon = require("samchon-framework");
 import protocol = samchon.protocol;
@@ -517,7 +523,7 @@ The [createServerConnector()](http://samchon.github.io/framework/api/ts/classes/
 The [createChild()](http://samchon.github.io/framework/api/ts/classes/samchon.protocol.external.externalserver.html#createchild) is a factory method creating child ExternalSystemRole object from XML object. Extends **ExternalServer** class following below code:
 
 ```typescript
-/// <reference path="typings/samchon-framework/samchon-framework.d.ts" />
+/// <reference types="samchon-framework" />
 
 import samchon = require("samchon-framework");
 import library = samchon.library;
@@ -606,7 +612,7 @@ namespace samchon.protocol.external
 
 
 ## Derived Modules
-#### Parallel System
+### Parallel System
 ![Conceptual Diagram](http://samchon.github.io/framework/images/design/conceptual_diagram/external_vs_parallel.png)
 
 Parallel System Module, it is extended from this *External System Module*.
@@ -615,7 +621,7 @@ On top of the External System Module who indendently separates each role to each
 
 [**Go to the Parallel System Module**](TypeScript-Protocol-Parallel_System)
 
-#### Distributed System
+### Distributed System
 ![Conceptual Diagram](http://samchon.github.io/framework/images/design/conceptual_diagram/external_vs_distributed.png)
 
 Distributed System Moudle, it is extended from the Parallel System Module.
@@ -624,21 +630,21 @@ On top of External System Moudle and Parallel System Module, Distributed System 
 
 [**Go to the Distributed System Module**](TypeScript-Protocol-Distributed_System)
 
-#### Slave System
+### Slave System
 
 [**Go to the Slave System Module**](TypeScript-Protocol-Slave_System)
 
 ## Example Project
-#### Derived Modules
+### Derived Modules
 The [Derived Modules](#derived-modules) can be very helpful for understanding how to utilize and specify type of classes in this External System module.
 
 Name | Source | Documents
 ----|----|---
-Parallel System | [protocol/parallel](https://github.com/samchon/framework/tree/master/ts/src/samchon/protocol/parallel) | [API](http://samchon.github.io/framework/api/ts/modules/samchon.protocol.parallel.html), [Guidance](TypeScript-Protocol-Parallel_System)
-Distributed System | [protocol/distributed](https://github.com/samchon/framework/tree/master/ts/src/samchon/protocol/distributed) | [API](http://samchon.github.io/framework/api/ts/modules/samchon.protocol.distributed.html), [Guidance](TypeScript-Protocol-Distributed_System)
-Slave System | [protocol/slave](https://github.com/samchon/framework/tree/master/ts/src/samchon/protocol/slave) | [API](http://samchon.github.io/framework/api/ts/modules/samchon.protocol.slave.html), [Guidance](TypeScript-Protocol-Slave_System)
+Parallel System | [templates/parallel](https://github.com/samchon/framework/tree/master/ts/src/samchon/templates/parallel) | [API](http://samchon.github.io/framework/api/ts/modules/samchon.templates.parallel.html), [Guidance](TypeScript-Templates-Parallel_System)
+Distributed System | [templates/distributed](https://github.com/samchon/framework/tree/master/ts/src/samchon/templates/distributed) | [API](http://samchon.github.io/framework/api/ts/modules/samchon.templates.distributed.html), [Guidance](TypeScript-Templates-Distributed_System)
+Slave System | [templates/slave](https://github.com/samchon/framework/tree/master/ts/src/samchon/templates/slave) | [API](http://samchon.github.io/framework/api/ts/modules/samchon.templates.slave.html), [Guidance](TypeScript-Templates-Slave_System)
 
-#### Interaction
+### Interaction
 ![Conceptual Diagram](http://samchon.github.io/framework/images/design/conceptual_diagram/interaction.png)
 
 **Interaction** is an example implemented *Tree-structured Distributed & Parallel Processing System*. The Interaction provides ultimate guidance; how to use *External System* and its derived modules.
