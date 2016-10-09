@@ -25,7 +25,7 @@
 
 ## C++
   - Library
-    - [XML](CPP-Library-XML)
+    - XML
     - [SQL Driver](CPP-Library-SQL_Driver)
     - [Case Generator](CPP-Library-Case_Generator)
     - [Genetic Algorithm](CPP-Library-Genetic_Algorithm)
