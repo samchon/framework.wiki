@@ -8,7 +8,7 @@ GitHub Repository: https://github.com/samchon/framework
 ### Object Oriented Network
 ![Network Connectivity to Class Relationship](http://samchon.github.io/framework/images/accessory/oon.png)
 
-Samchon Framework is an OOD (Object-Oriented Network) framework. You can compose network systems within framework of the Object-Oriented. 
+Samchon Framework is an OON (Object-Oriented Network) framework. You can compose network systems within framework of the Object-Oriented. 
 
 Whether how the network system is enormous and complicate, **the system nodes, they're just objects** in the Samchon Framework. Define <u>objects who represent the *system nodes*</u> and <u>deliver message by calling methods from objects to objects</u>. That's all.
 
@@ -59,10 +59,12 @@ import samchon = require("samchon-framework");
 ```
 
 #### C++
-Just include header files what you want.
+Samchon Framework is a header only project. Linkages like LIB, DLL or SO are not required at all. **Just include header files what you want**. However, notice that, Samchon Framework has two dependencies you should install.
+  - [Boost](http://www.boost.org) - essential.
+  - [ODBC](https://en.wikipedia.org/wiki/Open_Database_Connectivity) - optional, required only when using SQL driver.
 
 ```cpp
-#include <samchon/lilbrary.hpp>
+#include <samchon/library.hpp>
 #include <samchon/protocol.hpp>
 
 #include <samchon/templates/service.hpp>
